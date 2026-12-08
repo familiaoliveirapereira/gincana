@@ -1,0 +1,67 @@
+name: Supabase Keep-Alive (Daily)
+
+on:
+  schedule:
+    # Executa 1x ao dia às 08:00 UTC (05:00 no horário de Brasília -03)
+    - cron: "0 8 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  ping-supabase:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Ping Supabase REST API
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          set -euo pipefail
+
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "Erro: SUPABASE_URL ou SUPABASE_ANON_KEY não configurados nos Secrets."
+            exit 1
+          fi
+
+          # Consulta uma tabela existente do projeto para gerar atividade real no banco
+          ENDPOINT="${SUPABASE_URL%/}/rest/v1/gincana_sala?select=id&limit=1"
+          HTTP_CODE=$(curl -s -o /tmp/supabase_ping_body.txt -w "%{http_code}" \
+            -H "apikey: ${SUPABASE_ANON_KEY}" \
+            -H "Authorization: Bearer ${SUPABASE_ANON_KEY}" \
+            -H "Accept: application/json" \
+            "$ENDPOINT")
+
+          echo "Status HTTP retornado pelo Supabase: ${HTTP_CODE}"
+          cat /tmp/supabase_ping_body.txt
+          echo ""
+
+          if [[ "$HTTP_CODE" =~ ^(200|204|401|403)$ ]]; then
+            echo "Ping concluído com sucesso em $(date -u '+%Y-%m-%d %H:%M:%S UTC')."
+          else
+            echo "Falha no ping ao Supabase (HTTP ${HTTP_CODE})."
+            exit 1
+          fi
+
+      - name: Update keep-alive log and commit
+        run: |
+          set -euo pipefail
+          TIMESTAMP_UTC=$(date -u '+%Y-%m-%d %H:%M:%S UTC')
+          echo "Last successful Supabase ping: ${TIMESTAMP_UTC}" > keepalive-log.txt
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add keepalive-log.txt
+          if git diff --staged --quiet; then
+            echo "Nenhuma alteração para commitar."
+          else
+            git commit -m "chore: update Supabase keep-alive log (${TIMESTAMP_UTC})"
+            git push
+          fi
