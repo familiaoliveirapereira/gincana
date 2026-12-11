@@ -80,16 +80,16 @@
         .tv-buzzer-base {
             background: linear-gradient(145deg, #2b2e3b, #14161d);
             box-shadow:
-                0 16px 32px rgba(0, 0, 0, 0.85),
-                inset 0 2px 4px rgba(255, 255, 255, 0.15),
-                0 0 0 6px #232632;
+                0 18px 36px rgba(0, 0, 0, 0.9),
+                inset 0 2px 4px rgba(255, 255, 255, 0.16),
+                0 0 0 7px #232632;
         }
 
         .tv-buzzer-active {
             background: radial-gradient(circle at 35% 30%, #ff6b6b 0%, #ef233c 45%, #b80016 85%, #7a000e 100%);
             box-shadow:
-                0 14px 0 #66000c,
-                0 22px 35px rgba(239, 35, 60, 0.65),
+                0 16px 0 #66000c,
+                0 24px 38px rgba(239, 35, 60, 0.68),
                 inset 0 8px 18px rgba(255, 255, 255, 0.45),
                 inset 0 -8px 16px rgba(0, 0, 0, 0.4);
             transition: transform 0.06s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.06s ease;
@@ -97,7 +97,7 @@
         }
 
         .tv-buzzer-active:active {
-            transform: translateY(12px) scale(0.97);
+            transform: translateY(13px) scale(0.97);
             box-shadow:
                 0 2px 0 #66000c,
                 0 8px 15px rgba(239, 35, 60, 0.5),
@@ -107,21 +107,21 @@
         .tv-buzzer-locked {
             background: radial-gradient(circle at 35% 30%, #4b5563 0%, #374151 55%, #1f2937 100%);
             box-shadow:
-                0 10px 0 #111827,
-                0 15px 25px rgba(0, 0, 0, 0.6),
+                0 12px 0 #111827,
+                0 16px 28px rgba(0, 0, 0, 0.65),
                 inset 0 4px 10px rgba(255, 255, 255, 0.1);
-            opacity: 0.8;
+            opacity: 0.85;
             cursor: not-allowed;
         }
 
         .tv-buzzer-pressed {
             background: radial-gradient(circle at 35% 30%, #34d399 0%, #10b981 45%, #047857 90%);
             box-shadow:
-                0 6px 0 #064e3b,
-                0 15px 30px rgba(16, 185, 129, 0.5),
+                0 8px 0 #064e3b,
+                0 16px 32px rgba(16, 185, 129, 0.52),
                 inset 0 6px 14px rgba(255, 255, 255, 0.4);
             transform: translateY(8px);
-            cursor: default;
+            cursor: pointer;
         }
 
         .tv-btn-green {
@@ -156,12 +156,12 @@
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col items-center justify-start bg-[#0b0c10] text-white antialiased">
+<body class="min-h-dvh flex flex-col items-center justify-start bg-[#0b0c10] text-white antialiased">
 
-    <div id="app" class="w-full max-w-lg min-h-screen flex flex-col justify-between p-3.5 sm:p-5 relative">
+    <div id="app" class="w-full max-w-lg min-h-dvh flex flex-col justify-between p-3.5 sm:p-5 relative">
 
         <!-- CABEÇALHO -->
-        <header class="w-full bg-tvCard border-2 border-tvGold/50 rounded-3xl p-3 sm:p-4 shadow-xl flex items-center justify-between gap-2 mb-4 relative z-30">
+        <header class="w-full bg-tvCard border-2 border-tvGold/50 rounded-3xl p-3 sm:p-4 shadow-xl flex items-center justify-between gap-2 mb-3 relative z-30 shrink-0">
             <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
                 <button id="btn-hamburger-menu" type="button" onclick="toggleMainMenu()" aria-label="Abrir Menu Principal"
                     class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gray-800 hover:bg-gray-700 border-2 border-tvGold/70 flex flex-col items-center justify-center gap-1.5 active:scale-95 transition shrink-0 cursor-pointer">
@@ -247,19 +247,21 @@
             </div>
         </header>
 
-        <!-- TELA DO PARTICIPANTE -->
-        <main id="screen-participant" class="flex-1 flex flex-col gap-5">
-            <div id="player-status-banner" class="rounded-3xl p-4 sm:p-5 border-4 border-amber-500/60 bg-amber-950/50 text-center transition-all duration-200">
-                <p id="player-status-title" class="font-tv text-2xl sm:text-3xl font-black text-amber-300 uppercase leading-tight">
+        <!-- TELA DO PARTICIPANTE (FOCA NO STATUS PRONTO + BOTÃO VERMELHO PREENCHENDO A TELA CHEIA) -->
+        <main id="screen-participant" class="flex-1 flex flex-col justify-between gap-4 py-1">
+            <!-- Status de pronto/bloqueio/valendo na mesma tela do botão vermelho -->
+            <div id="player-ready-status-card" class="rounded-3xl p-4 sm:p-5 border-4 border-amber-500/60 bg-amber-950/50 text-center transition-all duration-200 shrink-0">
+                <p id="player-ready-title" class="font-tv text-2xl sm:text-3xl font-black text-amber-300 uppercase leading-tight">
                     AGUARDE LIBERAR...
                 </p>
-                <p id="player-status-subtitle" class="text-lg sm:text-xl font-bold text-gray-200 mt-1">
+                <p id="player-ready-subtitle" class="text-base sm:text-xl font-bold text-gray-200 mt-1">
                     O apresentador vai liberar o botão.
                 </p>
             </div>
 
-            <div class="flex flex-col items-center justify-center my-2">
-                <div class="tv-buzzer-base w-64 h-64 sm:w-72 sm:h-72 rounded-full flex items-center justify-center p-5">
+            <!-- Botão vermelho gigante centralizado ocupando o espaço principal -->
+            <div class="flex-1 flex flex-col items-center justify-center my-2">
+                <div class="tv-buzzer-base w-72 h-72 sm:w-80 sm:h-80 rounded-full flex items-center justify-center p-5">
                     <button id="giant-buzzer-btn" type="button"
                         onpointerdown="handleBuzzerPress(event)"
                         class="tv-buzzer-locked w-full h-full rounded-full flex flex-col items-center justify-center text-center p-4 select-none focus:outline-none">
@@ -269,24 +271,12 @@
                         </span>
                     </button>
                 </div>
+
+                <button id="btn-reopen-result-modal" type="button" onclick="openResultModal()"
+                    class="hidden mt-5 px-5 py-3 rounded-2xl bg-tvCard hover:bg-gray-800 border-2 border-tvGold text-tvGold font-tv text-base sm:text-lg font-black uppercase tracking-wide active:scale-95 transition cursor-pointer">
+                    🏆 VER MINHA POSIÇÃO E ORDEM
+                </button>
             </div>
-
-            <section class="bg-tvCard border-2 border-gray-700 rounded-3xl p-4 sm:p-5 shadow-xl flex-1">
-                <div class="flex items-center justify-between gap-2 mb-4 border-b-2 border-gray-800 pb-3">
-                    <h3 class="font-tv text-lg sm:text-2xl font-black text-tvGold uppercase flex items-center gap-2 leading-tight">
-                        <span>🏆</span> <span>ORDEM DOS PARTICIPANTES</span>
-                    </h3>
-                    <span id="player-press-count" class="bg-gray-800 text-white text-xl font-black px-3.5 py-1 rounded-xl shrink-0">
-                        0
-                    </span>
-                </div>
-
-                <div id="player-leaderboard-list" class="flex flex-col gap-3.5">
-                    <div class="text-center py-6 text-gray-400 text-xl font-bold">
-                        Nenhum aperto registrado nesta rodada.
-                    </div>
-                </div>
-            </section>
         </main>
 
         <!-- TELA DO APRESENTADOR -->
@@ -358,7 +348,7 @@
             </section>
         </main>
 
-        <footer class="mt-6 text-center text-sm sm:text-base font-bold text-gray-400 pb-2 flex flex-col items-center gap-1.5">
+        <footer class="mt-3 text-center text-sm sm:text-base font-bold text-gray-400 pb-1 flex flex-col items-center gap-1 shrink-0">
             <span id="connection-status" class="inline-flex items-center justify-center gap-2">
                 <span class="w-3.5 h-3.5 rounded-full bg-amber-400 animate-pulse"></span>
                 Conectando ao Supabase Realtime...
@@ -367,6 +357,61 @@
                 🔆 Tela sempre ativa e tela cheia automáticas
             </span>
         </footer>
+    </div>
+
+    <!-- MODAL SOBREPOSTO APÓS APERTAR/VOTAR: POSIÇÃO DO PARTICIPANTE + ORDEM COMPLETA ROLÁVEL -->
+    <div id="result-ranking-modal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-3.5 sm:p-5">
+        <div class="bg-tvCard border-2 border-tvGold rounded-3xl max-w-lg w-full max-h-[88dvh] flex flex-col shadow-2xl overflow-hidden">
+            <!-- Topo fixo do modal com botão de fechar -->
+            <div class="p-4 sm:p-5 border-b-2 border-gray-800 flex items-center justify-between gap-3 shrink-0 bg-[#12141c]">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="text-3xl shrink-0">🏆</span>
+                    <h3 class="font-tv text-lg sm:text-2xl font-black text-tvGold uppercase truncate">
+                        ORDEM DOS PARTICIPANTES
+                    </h3>
+                </div>
+                <button type="button" onclick="closeResultModal()" aria-label="Fechar janela de classificação"
+                    class="w-11 h-11 rounded-2xl bg-gray-800 hover:bg-gray-700 border-2 border-gray-600 text-white text-xl font-black flex items-center justify-center shrink-0 cursor-pointer">
+                    ✕
+                </button>
+            </div>
+
+            <!-- Área rolável com banner de posição + lista completa de todos os participantes -->
+            <div id="result-modal-scroll-area" class="flex-1 overflow-y-auto p-4 sm:p-5 flex flex-col gap-4 overscroll-contain">
+                <div id="player-status-banner" class="rounded-3xl p-4 sm:p-5 border-4 border-tvGold bg-amber-950/60 text-center transition-all duration-200 shrink-0">
+                    <p id="player-status-title" class="font-tv text-2xl sm:text-3xl font-black text-tvGold uppercase leading-tight">
+                        SUA POSIÇÃO
+                    </p>
+                    <p id="player-status-subtitle" class="text-base sm:text-xl font-bold text-gray-200 mt-1">
+                        Aguardando resultado...
+                    </p>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 pb-2 border-b-2 border-gray-800 shrink-0">
+                    <span class="font-tv text-base sm:text-xl font-black text-white uppercase">
+                        📋 CLASSIFICAÇÃO GERAL
+                    </span>
+                    <span id="player-press-count" class="bg-tvGold text-black text-lg sm:text-xl font-black px-3.5 py-1 rounded-xl shrink-0">
+                        0
+                    </span>
+                </div>
+
+                <div id="player-leaderboard-list" class="flex flex-col gap-3.5 pb-4">
+                    <div class="text-center py-6 text-gray-400 text-xl font-bold">
+                        Nenhum aperto registrado nesta rodada.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rodapé fixo do modal para voltar ao botão -->
+            <div class="p-3.5 sm:p-4 border-t-2 border-gray-800 bg-[#12141c] shrink-0">
+                <button type="button" onclick="closeResultModal()"
+                    class="w-full tv-btn-gold rounded-2xl py-4 px-5 text-lg sm:text-xl font-tv font-black uppercase flex items-center justify-center gap-2 cursor-pointer">
+                    <span>🔴</span>
+                    <span>VOLTAR PARA O BOTÃO</span>
+                </button>
+            </div>
+        </div>
     </div>
 
     <!-- MODAL DE SENHA DO ADMINISTRADOR -->
@@ -501,6 +546,7 @@
         let isSavingName = false;
         let isVerifyingAdmin = false;
         let isDeletingAll = false;
+        let hasOpenedResultModalThisRound = false;
 
         // ==========================================
         // TELA CHEIA AUTOMÁTICA + TELA SEMPRE ATIVA
@@ -546,12 +592,9 @@
                     if (res && typeof res.then === 'function') {
                         await res;
                     }
-                } catch (e) {
-                    // Em navegadores mobile padrão, será ativado automaticamente no primeiro toque em qualquer parte da tela
-                }
+                } catch (e) {}
             }
 
-            // Oculta barra de endereço em navegadores mobile que não suportam Fullscreen API (como iOS Safari)
             try {
                 window.scrollTo(0, 1);
             } catch (e) {}
@@ -721,6 +764,34 @@
             }
         };
 
+        // ==========================================
+        // MODAL SOBREPOSTO DE POSIÇÃO + CLASSIFICAÇÃO
+        // ==========================================
+        window.openResultModal = function() {
+            if (state.currentView === 'admin') return;
+            const modal = document.getElementById('result-ranking-modal');
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            const scrollArea = document.getElementById('result-modal-scroll-area');
+            if (scrollArea) scrollArea.scrollTop = 0;
+            renderUI();
+        };
+
+        window.closeResultModal = function() {
+            const modal = document.getElementById('result-ranking-modal');
+            if (modal) modal.classList.add('hidden');
+        };
+
+        function maybeAutoOpenResultModal() {
+            if (state.currentView === 'admin') return;
+            if (!state.playerName) return;
+            const hasPressed = state.roomData.presses.some(p => p.id === state.playerId);
+            if (hasPressed && !hasOpenedResultModalThisRound) {
+                hasOpenedResultModalThisRound = true;
+                openResultModal();
+            }
+        }
+
         function normalizeNameCompare(name) {
             return String(name || '')
                 .trim()
@@ -853,6 +924,8 @@
 
             if (roundChanged) {
                 state.roomData.presses = [];
+                hasOpenedResultModalThisRound = false;
+                closeResultModal();
             }
 
             if (playAlert && !wasOpen && state.roomData.isOpen) {
@@ -889,6 +962,7 @@
             }
 
             renderUI();
+            maybeAutoOpenResultModal();
         }
 
         async function saveRoomStateToDatabase(isOpen, roundId) {
@@ -932,6 +1006,7 @@
 
             state.roomData.presses = sortPressesByServerTime(formatted);
             renderUI();
+            maybeAutoOpenResultModal();
         }
 
         async function syncFullStateFromDatabase() {
@@ -952,6 +1027,7 @@
                 state.roomData.isOpen = false;
                 state.roomData.roundId = 1;
                 state.roomData.presses = [];
+                hasOpenedResultModalThisRound = false;
                 renderUI();
                 return;
             }
@@ -965,6 +1041,8 @@
 
             if (roundChanged) {
                 state.roomData.presses = [];
+                hasOpenedResultModalThisRound = false;
+                closeResultModal();
             }
 
             await fetchCurrentRoundPresses(roundId);
@@ -990,6 +1068,8 @@
                     handleRoomStateChange(payload.isOpen, nextRound, true);
                     if (payload.reset) {
                         state.roomData.presses = [];
+                        hasOpenedResultModalThisRound = false;
+                        closeResultModal();
                         renderUI();
                     } else {
                         await fetchCurrentRoundPresses(nextRound);
@@ -1235,6 +1315,7 @@
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
                 closeAllDropdowns();
+                closeResultModal();
                 closeAdminPasswordModal();
                 closeRegistrationModal();
                 closeModal();
@@ -1247,6 +1328,7 @@
 
         window.openRegistrationModal = function(isEdit = false) {
             closeAllDropdowns();
+            closeResultModal();
             const modal = document.getElementById('registration-modal');
             const titleEl = document.getElementById('reg-modal-title');
             const inputEl = document.getElementById('input-reg-name');
@@ -1331,6 +1413,7 @@
             getAudioContext();
             activateKeepAwakeAndFullscreen();
             closeAllDropdowns();
+            closeResultModal();
 
             if (state.adminAuthenticated) {
                 enterAdminPanelWithoutUser();
@@ -1401,6 +1484,7 @@
 
         function enterAdminPanelWithoutUser() {
             closeAllDropdowns();
+            closeResultModal();
             state.currentView = 'admin';
             document.getElementById('screen-participant').classList.add('hidden');
             document.getElementById('screen-admin').classList.remove('hidden');
@@ -1468,6 +1552,7 @@
 
                 state.roomData.presses = [];
                 state.playerName = '';
+                hasOpenedResultModalThisRound = false;
                 try {
                     localStorage.removeItem(STORAGE_KEY_NAME);
                 } catch (e) {}
@@ -1500,7 +1585,7 @@
         }
 
         // ==========================================
-        // APERTO DO BOTÃO (GRAVA EM gincana_aperto)
+        // APERTO DO BOTÃO (GRAVA EM gincana_aperto + ABRE MODAL DE CLASSIFICAÇÃO)
         // ==========================================
         window.handleBuzzerPress = async function(event) {
             if (event) event.preventDefault();
@@ -1514,17 +1599,22 @@
                 return;
             }
 
-            if (!state.roomData.isOpen) {
-                playLockedSound();
-                if (navigator.vibrate) navigator.vibrate(80);
-                const banner = document.getElementById('player-status-banner');
-                banner.classList.add('scale-105');
-                setTimeout(() => banner.classList.remove('scale-105'), 150);
+            const alreadyPressed = state.roomData.presses.some(p => p.id === state.playerId);
+            if (alreadyPressed) {
+                openResultModal();
                 return;
             }
 
-            const alreadyPressed = state.roomData.presses.some(p => p.id === state.playerId);
-            if (alreadyPressed || isSubmittingPress) {
+            if (!state.roomData.isOpen) {
+                playLockedSound();
+                if (navigator.vibrate) navigator.vibrate(80);
+                const readyCard = document.getElementById('player-ready-status-card');
+                readyCard.classList.add('scale-105');
+                setTimeout(() => readyCard.classList.remove('scale-105'), 150);
+                return;
+            }
+
+            if (isSubmittingPress) {
                 return;
             }
 
@@ -1541,7 +1631,9 @@
                 timestampMs: parseTimestampSafe(nowIso)
             };
 
+            hasOpenedResultModalThisRound = true;
             upsertPressEntry(optimisticEntry, false);
+            openResultModal();
 
             if (realtimeChannel) {
                 realtimeChannel.send({
@@ -1630,6 +1722,7 @@
 
             const nextRound = (state.roomData.roundId || 1) + 1;
             state.roomData.presses = [];
+            hasOpenedResultModalThisRound = false;
             handleRoomStateChange(false, nextRound, false);
 
             if (realtimeChannel) {
@@ -1662,6 +1755,11 @@
         }
 
         function renderPlayerView(isOpen, presses) {
+            const readyCard = document.getElementById('player-ready-status-card');
+            const readyTitle = document.getElementById('player-ready-title');
+            const readySubtitle = document.getElementById('player-ready-subtitle');
+            const reopenBtn = document.getElementById('btn-reopen-result-modal');
+
             const banner = document.getElementById('player-status-banner');
             const title = document.getElementById('player-status-title');
             const subtitle = document.getElementById('player-status-subtitle');
@@ -1677,21 +1775,29 @@
 
             if (hasPressed) {
                 const position = myIndex + 1;
+                const diffMs = Math.max(0, Math.round(Number(presses[myIndex].timestampMs) - Number(presses[0].timestampMs)));
+                const diffSec = (diffMs / 1000).toFixed(3);
+
                 btn.classList.add('tv-buzzer-pressed');
                 btnIcon.textContent = position === 1 ? '🏆' : '✅';
                 btnText.textContent = `${position}º LUGAR!`;
 
+                readyCard.className = 'rounded-3xl p-4 sm:p-5 border-4 border-emerald-400 bg-emerald-950/60 text-center transition-all duration-200 shrink-0';
+                readyTitle.className = 'font-tv text-2xl sm:text-3xl font-black text-emerald-300 uppercase leading-tight';
+                readyTitle.textContent = `PRONTO • ${position}º LUGAR`;
+                readySubtitle.textContent = 'Toque no botão ou abaixo para ver a ordem completa.';
+
+                reopenBtn.classList.remove('hidden');
+
                 if (position === 1) {
-                    banner.className = 'rounded-3xl p-5 border-4 border-tvGold bg-amber-900/60 text-center animate-glow-gold';
+                    banner.className = 'rounded-3xl p-4 sm:p-5 border-4 border-tvGold bg-amber-900/60 text-center animate-glow-gold';
                     title.className = 'font-tv text-2xl sm:text-3xl font-black text-tvGold uppercase';
-                    title.textContent = '🎉 VOCÊ APERTOU PRIMEIRO (0 ms)!';
-                    subtitle.textContent = 'Parabéns! Responda ao apresentador!';
+                    title.textContent = '🎉 1º LUGAR • VOCÊ APERTOU PRIMEIRO (0 ms)!';
+                    subtitle.textContent = 'Parabéns! Responda ao apresentador e veja a ordem abaixo.';
                 } else {
-                    const diffMs = Math.max(0, Math.round(Number(presses[myIndex].timestampMs) - Number(presses[0].timestampMs)));
-                    const diffSec = (diffMs / 1000).toFixed(3);
-                    banner.className = 'rounded-3xl p-5 border-4 border-emerald-500 bg-emerald-950/60 text-center';
+                    banner.className = 'rounded-3xl p-4 sm:p-5 border-4 border-emerald-500 bg-emerald-950/70 text-center';
                     title.className = 'font-tv text-2xl sm:text-3xl font-black text-emerald-300 uppercase';
-                    title.textContent = `${position}º LUGAR • +${diffMs} ms`;
+                    title.textContent = `SUA POSIÇÃO: ${position}º LUGAR (+${diffMs} ms)`;
                     subtitle.textContent = `Diferença exata: ${diffMs} milissegundos (${diffSec}s) após o 1º.`;
                 }
             } else if (isOpen) {
@@ -1699,19 +1805,33 @@
                 btnIcon.textContent = '🚨';
                 btnText.textContent = 'APERTE AGORA!';
 
-                banner.className = 'rounded-3xl p-5 border-4 border-emerald-400 bg-emerald-900/60 text-center animate-pulse-fast';
-                title.className = 'font-tv text-3xl sm:text-4xl font-black text-emerald-300 uppercase';
-                title.textContent = 'VALENDO! APERTE!';
-                subtitle.textContent = 'Toque no botão vermelho gigante!';
+                readyCard.className = 'rounded-3xl p-4 sm:p-5 border-4 border-emerald-400 bg-emerald-900/60 text-center animate-pulse-fast transition-all duration-200 shrink-0';
+                readyTitle.className = 'font-tv text-2xl sm:text-4xl font-black text-emerald-300 uppercase leading-tight';
+                readyTitle.textContent = 'PRONTO! VALENDO!';
+                readySubtitle.textContent = 'Toque no botão vermelho gigante agora!';
+
+                reopenBtn.classList.add('hidden');
+
+                banner.className = 'rounded-3xl p-4 sm:p-5 border-4 border-amber-500/60 bg-amber-950/40 text-center';
+                title.className = 'font-tv text-xl sm:text-2xl font-black text-amber-300 uppercase';
+                title.textContent = 'DISPUTA EM ANDAMENTO';
+                subtitle.textContent = 'Aperte o botão vermelho para registrar sua posição.';
             } else {
                 btn.classList.add('tv-buzzer-locked');
                 btnIcon.textContent = '🔒';
                 btnText.textContent = 'BLOQUEADO';
 
-                banner.className = 'rounded-3xl p-5 border-4 border-amber-500/60 bg-amber-950/40 text-center';
-                title.className = 'font-tv text-2xl sm:text-3xl font-black text-amber-300 uppercase';
-                title.textContent = 'AGUARDE LIBERAR...';
-                subtitle.textContent = 'O apresentador vai liberar o botão.';
+                readyCard.className = 'rounded-3xl p-4 sm:p-5 border-4 border-amber-500/60 bg-amber-950/45 text-center transition-all duration-200 shrink-0';
+                readyTitle.className = 'font-tv text-2xl sm:text-3xl font-black text-amber-300 uppercase leading-tight';
+                readyTitle.textContent = 'AGUARDE LIBERAR';
+                readySubtitle.textContent = 'O apresentador vai liberar o botão.';
+
+                reopenBtn.classList.add('hidden');
+
+                banner.className = 'rounded-3xl p-4 sm:p-5 border-4 border-amber-500/60 bg-amber-950/40 text-center';
+                title.className = 'font-tv text-xl sm:text-2xl font-black text-amber-300 uppercase';
+                title.textContent = 'AGUARDANDO A VOTAÇÃO';
+                subtitle.textContent = 'Após você apertar, sua posição e a ordem aparecerão aqui.';
             }
 
             document.getElementById('player-press-count').textContent = presses.length;
