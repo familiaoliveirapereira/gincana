@@ -287,7 +287,7 @@
                     <h2 class="font-tv text-xl sm:text-2xl font-black text-white">PAINEL DO APRESENTADOR</h2>
                 </div>
                 <button type="button" onclick="backToParticipantScreen()"
-                    class="px-4 py-3 rounded-2xl bg-gray-800 hover:bg-gray-700 border-2 border-gray-500 text-base sm:text-lg font-black text-white uppercase active:scale-95 transition shrink-0 cursor-pointer">
+                    class="px-2 py-3 rounded-2xl bg-gray-800 hover:bg-gray-700 border-2 border-gray-500 text-base sm:text-lg font-black text-white uppercase active:scale-95 transition shrink-0 cursor-pointer">
                     ← SAIR DO PAINEL
                 </button>
             </div>
@@ -318,34 +318,17 @@
                 </button>
             </div>
 
-            <div id="admin-winner-card" class="hidden bg-gradient-to-r from-amber-500 via-tvGold to-yellow-500 text-black rounded-3xl p-5 shadow-2xl animate-glow-gold border-4 border-white">
-                <div class="flex items-center justify-between">
-                    <span class="text-lg font-black uppercase tracking-wider bg-black text-tvGold px-3 py-1 rounded-xl">
-                        ⚡ APERTOU PRIMEIRO!
-                    </span>
-                    <span class="text-4xl">🏆</span>
-                </div>
-                <p id="admin-winner-name" class="font-tv text-3xl sm:text-4xl font-black mt-3 break-words leading-tight">
-                    ---
-                </p>
-            </div>
-
-            <section class="bg-tvCard border-2 border-gray-700 rounded-3xl p-5 shadow-xl flex-1">
-                <div class="flex items-center justify-between mb-4 border-b-2 border-gray-800 pb-3">
-                    <h3 class="font-tv text-xl sm:text-2xl font-black text-white uppercase">
-                        📋 SEQUÊNCIA DOS APERTOS
-                    </h3>
-                    <span id="admin-press-count" class="bg-tvGold text-black text-xl font-black px-3.5 py-1 rounded-xl">
-                        0
-                    </span>
-                </div>
-
-                <div id="admin-leaderboard-list" class="flex flex-col gap-3">
-                    <div class="text-center py-6 text-gray-400 text-xl font-bold">
-                        Clique em "LIBERAR BOTÃO" para iniciar a disputa!
-                    </div>
-                </div>
-            </section>
+            <!-- SOMENTE UM BOTÃO NO PAINEL ADMIN PARA ABRIR O MODAL DE SEQUÊNCIA DOS APERTOS -->
+            <button id="btn-open-admin-sequence-modal" type="button" onclick="openAdminSequenceModal()"
+                class="w-full tv-btn-gold rounded-3xl py-5 px-6 text-lg sm:text-2xl font-tv font-black uppercase tracking-wide flex items-center justify-between gap-3 cursor-pointer">
+                <span class="flex items-center gap-3 min-w-0">
+                    <span class="text-2xl sm:text-3xl shrink-0">📋</span>
+                    <span class="truncate">SEQUÊNCIA DOS APERTOS</span>
+                </span>
+                <span id="admin-press-count" class="bg-black text-tvGold text-lg sm:text-xl font-black px-3.5 py-1 rounded-xl shrink-0">
+                    0
+                </span>
+            </button>
         </main>
 
         <footer class="mt-3 text-center text-sm sm:text-base font-bold text-gray-400 pb-1 flex flex-col items-center gap-1 shrink-0">
@@ -357,6 +340,64 @@
                 🔆 Tela sempre ativa e tela cheia automáticas
             </span>
         </footer>
+    </div>
+
+    <!-- MODAL SOBREPOSTO DO ADMIN: APERTOU PRIMEIRO + SEQUÊNCIA DOS APERTOS ROLÁVEL -->
+    <div id="admin-sequence-modal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-3.5 sm:p-5">
+        <div class="bg-tvCard border-2 border-tvGold rounded-3xl max-w-lg w-full max-h-[88dvh] flex flex-col shadow-2xl overflow-hidden">
+            <!-- Topo fixo do modal com botão de fechar -->
+            <div class="p-4 sm:p-5 border-b-2 border-gray-800 flex items-center justify-between gap-3 shrink-0 bg-[#12141c]">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="text-3xl shrink-0">📋</span>
+                    <h3 class="font-tv text-lg sm:text-2xl font-black text-tvGold uppercase truncate">
+                        SEQUÊNCIA DOS APERTOS
+                    </h3>
+                </div>
+                <button type="button" onclick="closeAdminSequenceModal()" aria-label="Fechar sequência dos apertos"
+                    class="w-11 h-11 rounded-2xl bg-gray-800 hover:bg-gray-700 border-2 border-gray-600 text-white text-xl font-black flex items-center justify-center shrink-0 cursor-pointer">
+                    ✕
+                </button>
+            </div>
+
+            <!-- Área rolável com destaque do ganhador + sequência completa de todos os participantes -->
+            <div id="admin-sequence-scroll-area" class="flex-1 overflow-y-auto p-4 sm:p-5 flex flex-col gap-4 overscroll-contain">
+                <div id="admin-winner-card" class="hidden bg-gradient-to-r from-amber-500 via-tvGold to-yellow-500 text-black rounded-3xl p-4 sm:p-5 shadow-2xl animate-glow-gold border-4 border-white shrink-0">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-sm sm:text-lg font-black uppercase tracking-wider bg-black text-tvGold px-3 py-1 rounded-xl">
+                            ⚡ APERTOU PRIMEIRO!
+                        </span>
+                        <span class="text-3xl sm:text-4xl">🏆</span>
+                    </div>
+                    <p id="admin-winner-name" class="font-tv text-2xl sm:text-4xl font-black mt-3 break-words leading-tight">
+                        ---
+                    </p>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 pb-2 border-b-2 border-gray-800 shrink-0">
+                    <span class="font-tv text-base sm:text-xl font-black text-white uppercase">
+                        📋 SEQUÊNCIA DOS APERTOS
+                    </span>
+                    <span id="admin-modal-press-count" class="bg-tvGold text-black text-lg sm:text-xl font-black px-3.5 py-1 rounded-xl shrink-0">
+                        0
+                    </span>
+                </div>
+
+                <div id="admin-leaderboard-list" class="flex flex-col gap-3.5 pb-4">
+                    <div class="text-center py-6 text-gray-400 text-xl font-bold">
+                        Clique em "LIBERAR BOTÃO" para iniciar a disputa!
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rodapé fixo do modal para voltar ao painel adm -->
+            <div class="p-3.5 sm:p-4 border-t-2 border-gray-800 bg-[#12141c] shrink-0">
+                <button type="button" onclick="closeAdminSequenceModal()"
+                    class="w-full tv-btn-gold rounded-2xl py-4 px-5 text-lg sm:text-xl font-tv font-black uppercase flex items-center justify-center gap-2 cursor-pointer">
+                    <span>👑</span>
+                    <span>VOLTAR PARA O PAINEL ADM</span>
+                </button>
+            </div>
+        </div>
     </div>
 
     <!-- MODAL SOBREPOSTO APÓS APERTAR/VOTAR: POSIÇÃO DO PARTICIPANTE + ORDEM COMPLETA ROLÁVEL -->
@@ -547,6 +588,7 @@
         let isVerifyingAdmin = false;
         let isDeletingAll = false;
         let hasOpenedResultModalThisRound = false;
+        let hasOpenedAdminModalThisRound = false;
 
         // ==========================================
         // TELA CHEIA AUTOMÁTICA + TELA SEMPRE ATIVA
@@ -765,7 +807,7 @@
         };
 
         // ==========================================
-        // MODAL SOBREPOSTO DE POSIÇÃO + CLASSIFICAÇÃO
+        // MODAIS SOBREPOSTOS: PARTICIPANTE E ADMIN
         // ==========================================
         window.openResultModal = function() {
             if (state.currentView === 'admin') return;
@@ -782,8 +824,30 @@
             if (modal) modal.classList.add('hidden');
         };
 
+        window.openAdminSequenceModal = function() {
+            if (state.currentView !== 'admin' || !state.adminAuthenticated) return;
+            const modal = document.getElementById('admin-sequence-modal');
+            if (!modal) return;
+            hasOpenedAdminModalThisRound = true;
+            modal.classList.remove('hidden');
+            const scrollArea = document.getElementById('admin-sequence-scroll-area');
+            if (scrollArea) scrollArea.scrollTop = 0;
+            renderUI();
+        };
+
+        window.closeAdminSequenceModal = function() {
+            const modal = document.getElementById('admin-sequence-modal');
+            if (modal) modal.classList.add('hidden');
+        };
+
         function maybeAutoOpenResultModal() {
-            if (state.currentView === 'admin') return;
+            if (state.currentView === 'admin') {
+                if (state.adminAuthenticated && state.roomData.presses.length > 0 && !hasOpenedAdminModalThisRound) {
+                    hasOpenedAdminModalThisRound = true;
+                    openAdminSequenceModal();
+                }
+                return;
+            }
             if (!state.playerName) return;
             const hasPressed = state.roomData.presses.some(p => p.id === state.playerId);
             if (hasPressed && !hasOpenedResultModalThisRound) {
@@ -925,7 +989,9 @@
             if (roundChanged) {
                 state.roomData.presses = [];
                 hasOpenedResultModalThisRound = false;
+                hasOpenedAdminModalThisRound = false;
                 closeResultModal();
+                closeAdminSequenceModal();
             }
 
             if (playAlert && !wasOpen && state.roomData.isOpen) {
@@ -1028,6 +1094,7 @@
                 state.roomData.roundId = 1;
                 state.roomData.presses = [];
                 hasOpenedResultModalThisRound = false;
+                hasOpenedAdminModalThisRound = false;
                 renderUI();
                 return;
             }
@@ -1042,7 +1109,9 @@
             if (roundChanged) {
                 state.roomData.presses = [];
                 hasOpenedResultModalThisRound = false;
+                hasOpenedAdminModalThisRound = false;
                 closeResultModal();
+                closeAdminSequenceModal();
             }
 
             await fetchCurrentRoundPresses(roundId);
@@ -1069,7 +1138,9 @@
                     if (payload.reset) {
                         state.roomData.presses = [];
                         hasOpenedResultModalThisRound = false;
+                        hasOpenedAdminModalThisRound = false;
                         closeResultModal();
+                        closeAdminSequenceModal();
                         renderUI();
                     } else {
                         await fetchCurrentRoundPresses(nextRound);
@@ -1316,6 +1387,7 @@
             if (e.key === 'Escape') {
                 closeAllDropdowns();
                 closeResultModal();
+                closeAdminSequenceModal();
                 closeAdminPasswordModal();
                 closeRegistrationModal();
                 closeModal();
@@ -1329,6 +1401,7 @@
         window.openRegistrationModal = function(isEdit = false) {
             closeAllDropdowns();
             closeResultModal();
+            closeAdminSequenceModal();
             const modal = document.getElementById('registration-modal');
             const titleEl = document.getElementById('reg-modal-title');
             const inputEl = document.getElementById('input-reg-name');
@@ -1391,6 +1464,7 @@
                 if (state.currentView === 'admin') {
                     state.currentView = 'player';
                     state.adminAuthenticated = false;
+                    closeAdminSequenceModal();
                     document.getElementById('screen-admin').classList.add('hidden');
                     document.getElementById('screen-participant').classList.remove('hidden');
                 }
@@ -1414,6 +1488,7 @@
             activateKeepAwakeAndFullscreen();
             closeAllDropdowns();
             closeResultModal();
+            closeAdminSequenceModal();
 
             if (state.adminAuthenticated) {
                 enterAdminPanelWithoutUser();
@@ -1485,6 +1560,7 @@
         function enterAdminPanelWithoutUser() {
             closeAllDropdowns();
             closeResultModal();
+            closeAdminSequenceModal();
             state.currentView = 'admin';
             document.getElementById('screen-participant').classList.add('hidden');
             document.getElementById('screen-admin').classList.remove('hidden');
@@ -1495,6 +1571,7 @@
 
         window.backToParticipantScreen = function() {
             closeAllDropdowns();
+            closeAdminSequenceModal();
             activateKeepAwakeAndFullscreen();
             state.currentView = 'player';
             state.adminAuthenticated = false;
@@ -1553,6 +1630,8 @@
                 state.roomData.presses = [];
                 state.playerName = '';
                 hasOpenedResultModalThisRound = false;
+                hasOpenedAdminModalThisRound = false;
+                closeAdminSequenceModal();
                 try {
                     localStorage.removeItem(STORAGE_KEY_NAME);
                 } catch (e) {}
@@ -1688,6 +1767,7 @@
             if (navigator.vibrate) navigator.vibrate(120);
 
             const currentRound = state.roomData.roundId || 1;
+            hasOpenedAdminModalThisRound = false;
             handleRoomStateChange(true, currentRound, false);
 
             if (realtimeChannel) {
@@ -1723,6 +1803,8 @@
             const nextRound = (state.roomData.roundId || 1) + 1;
             state.roomData.presses = [];
             hasOpenedResultModalThisRound = false;
+            hasOpenedAdminModalThisRound = false;
+            closeAdminSequenceModal();
             handleRoomStateChange(false, nextRound, false);
 
             if (realtimeChannel) {
@@ -1859,7 +1941,8 @@
             }
 
             document.getElementById('admin-press-count').textContent = presses.length;
-            renderLeaderboardList('admin-leaderboard-list', presses, null, false);
+            document.getElementById('admin-modal-press-count').textContent = presses.length;
+            renderLeaderboardList('admin-leaderboard-list', presses, null, true);
         }
 
         function renderLeaderboardList(containerId, presses, highlightPlayerId, mobileFullNamePriority = false) {
